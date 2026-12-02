@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Observations</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #ffffff;
+    color: #111111;
+    font-family: Georgia, serif;
+    line-height: 1.7;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+header {
+    margin-bottom: 100px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: normal;
+}
+
+.subtitle {
+    color: #666;
+    margin-top: 8px;
+}
+
+nav {
+    margin-top: 40px;
+}
+
+nav a {
+    margin-right: 20px;
+    text-decoration: none;
+    color: #111;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+section {
+    margin-bottom: 120px;
+}
+
+h2 {
+    margin-bottom: 30px;
+    font-weight: normal;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 16px;
+}
+
+.gallery img {
+    width: 100%;
+    display: block;
+}
+
+.post {
+    margin-bottom: 60px;
+}
+
+.date {
+    color: #777;
+    font-size: .9rem;
+    margin-bottom: 10px;
+}
+
+footer {
+    margin-top: 100px;
+    border-top: 1px solid #ddd;
+    padding-top: 30px;
+    color: #777;
+    font-size: .95rem;
+}
+
+@media (max-width:600px) {
+    h1 {
+        font-size: 2rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <h1>Observations</h1>
+
+    <p class="subtitle">
+        Photography and occasional notes.
+    </p>
+
+    <nav>
+        <a href="#photos">Photos</a>
+        <a href="#journal">Journal</a>
+    </nav>
+
+</header>
+
+<section id="photos">
+
+    <h2>Photos</h2>
+
+    <div class="gallery">
+
+        <img src="photo1.jpg" alt="">
+        <img src="photo2.jpg" alt="">
+        <img src="photo3.jpg" alt="">
+        <img src="photo4.jpg" alt="">
+        <img src="photo5.jpg" alt="">
+        <img src="photo6.jpg" alt="">
+
+    </div>
+
+</section>
+
+<section id="journal">
+
+    <h2>Journal</h2>
+
+    <article class="post">
+
+        <div class="date">
+            December 2026
+        </div>
+
+        <p>
+            Spent the morning walking before sunrise.
+            The streets were mostly empty.
+            The camera encouraged patience.
+        </p>
+
+    </article>
+
+    <article class="post">
+
+        <div class="date">
+            November 2026
+        </div>
+
+        <p>
+            A reminder that most photographs are found,
+            not created.
+        </p>
+
+    </article>
+
+</section>
+
+<footer>
+
+    Updated periodically.
+
+</footer>
+
+</body>
+</html>
