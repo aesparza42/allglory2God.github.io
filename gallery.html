@@ -111,6 +111,15 @@ h1{
     gap:16px;
 }
 
+.gallery{
+    grid-auto-flow:dense;
+}
+
+.gallery figure{
+    display:flex;
+    flex-direction:column;
+}
+
 .gallery img{
     width:100%;
     aspect-ratio:3 / 2;
@@ -118,6 +127,24 @@ h1{
     display:block;
     cursor:zoom-in;
     transition:opacity .2s;
+}
+
+/* vertical photos take up two rows so they aren't cropped */
+.gallery figure.tall{
+    grid-row:span 2;
+}
+
+.gallery figure.tall img{
+    aspect-ratio:auto;
+    flex:1;
+    min-height:0;
+}
+
+.gallery figcaption{
+    font-size:.85rem;
+    letter-spacing:1px;
+    color:#bbb;
+    padding:8px 2px 4px;
 }
 
 .gallery img:hover{
@@ -194,10 +221,34 @@ footer{
     <div class="roll-info">Kodak Gold 200</div>
 
     <div class="gallery">
-        <img src="https://aesparza42.github.io/allglory2God.github.io/photos/thumbs/IMG4149-R01-008.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/IMG4149-R01-008.jpeg" alt="Man in a denim jacket standing beside a Harley-Davidson motorcycle by a park" loading="lazy">
-        <img src="https://aesparza42.github.io/allglory2God.github.io/photos/thumbs/IMG4149-R01-011.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/IMG4149-R01-011.jpeg" alt="Black Lexus coupe parked in front of a patterned parking structure" loading="lazy">
-        <img src="https://aesparza42.github.io/allglory2God.github.io/photos/thumbs/IMG4149-R01-015.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/IMG4149-R01-015.jpeg" alt="Self-portrait reflected in a window, camera raised, office building behind" loading="lazy">
-        <img src="https://aesparza42.github.io/allglory2God.github.io/photos/thumbs/IMG4149-R01-034.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/IMG4149-R01-034.jpeg" alt="Black 1960s Chevrolet Impala in front of Pasadena City Hall" loading="lazy">
+        <figure>
+            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/thumbs/IMG4149-R01-008.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/IMG4149-R01-008.jpeg" alt="Man in a denim jacket standing beside a Harley-Davidson motorcycle by a park" loading="lazy">
+            <figcaption>Denim and chrome by the park</figcaption>
+        </figure>
+        <figure>
+            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/thumbs/IMG4149-R01-011.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/IMG4149-R01-011.jpeg" alt="Black Lexus coupe parked in front of a patterned parking structure" loading="lazy">
+            <figcaption>Black Lexus outside the parking garage</figcaption>
+        </figure>
+        <figure>
+            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/thumbs/IMG4149-R01-015.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/IMG4149-R01-015.jpeg" alt="Self-portrait reflected in a window, camera raised, office building behind" loading="lazy">
+            <figcaption>Self-portrait in the window</figcaption>
+        </figure>
+        <figure>
+            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/thumbs/IMG4149-R01-034.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/IMG4149-R01-034.jpeg" alt="Black Chevrolet Impala Super Sport parked in front of Pasadena City Hall" loading="lazy">
+            <figcaption>Impala Super Sport at Pasadena City Hall</figcaption>
+        </figure>
+        <figure>
+            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/thumbs/ALEXIS757-1.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/ALEXIS757-1.jpeg" alt="Papel picado banners strung over the Our Lady of Talpa Parish sign" loading="lazy">
+            <figcaption>Papel picado at Our Lady of Talpa</figcaption>
+        </figure>
+        <figure>
+            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/thumbs/ALEXIS757-16.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/ALEXIS757-16.jpeg" alt="Pigeons on the grass beside a lake lined with palm trees" loading="lazy">
+            <figcaption>Pigeons by the park lake</figcaption>
+        </figure>
+        <figure class="tall">
+            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/thumbs/ALEXIS757-31.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/ALEXIS757-31.jpeg" alt="White Staples office building against a deep blue sky" loading="lazy">
+            <figcaption>Staples building under a blue sky</figcaption>
+        </figure>
     </div>
 </section>
 
