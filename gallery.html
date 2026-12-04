@@ -82,89 +82,58 @@ h1{
     margin-bottom:40px;
 }
 
-.roll{
-    max-width:1200px;
-    margin:0 auto 70px;
-}
-
-.roll-title{
-    font-size:1.2rem;
-    font-weight:normal;
-    text-transform:uppercase;
-    letter-spacing:5px;
-    margin-bottom:8px;
-}
-
-.roll-info{
-    text-transform:uppercase;
-    letter-spacing:4px;
-    font-size:.8rem;
-    color:#aaa;
-    margin-bottom:22px;
-}
-
-/*
-    Photos in a row share the same height; widths follow each photo's shape,
-    so nothing is cropped and every row fills edge to edge.
-    --r is the photo's width divided by its height (wide = 1.5, vertical = .675).
-*/
-.roll-info span{
-    white-space:nowrap;
-}
-
-.gallery{
+.cards{
     max-width:1200px;
     margin:0 auto;
     display:flex;
     flex-wrap:wrap;
-    gap:14px;
+    justify-content:center;
+    gap:40px 30px;
 }
 
-.gallery figure{
-    --r:1.5;
-    flex-grow:calc(var(--r) * 100);
-    /* target row height scales with the screen so rows stay balanced */
-    flex-basis:calc(var(--r) * min(1200px, 100vw - 60px) / 4.1);
+.card{
+    width:min(100%, 370px);
+    color:white;
+    text-decoration:none;
+    display:block;
 }
 
-.gallery figure.tall{
-    --r:.675;
-}
-
-.gallery img{
+.card img{
     width:100%;
-    aspect-ratio:var(--r);
+    aspect-ratio:3 / 2;
     object-fit:cover;
     display:block;
-    cursor:zoom-in;
+    margin-bottom:16px;
     transition:opacity .2s;
 }
 
-.gallery img:hover{
+.card-title{
+    font-size:1.05rem;
+    font-weight:normal;
+    text-transform:uppercase;
+    letter-spacing:4px;
+    margin-bottom:6px;
+    transition:color .2s;
+}
+
+.card-info{
+    text-transform:uppercase;
+    letter-spacing:3px;
+    font-size:.75rem;
+    color:#aaa;
+    line-height:1.6;
+}
+
+.card-info span{
+    white-space:nowrap;
+}
+
+.card:hover img{
     opacity:.85;
 }
 
-/* full-screen view when a photo is clicked */
-.lightbox{
-    display:none;
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,.92);
-    justify-content:center;
-    align-items:center;
-    padding:30px;
-    cursor:zoom-out;
-    z-index:10;
-}
-
-.lightbox.open{
-    display:flex;
-}
-
-.lightbox img{
-    max-width:100%;
-    max-height:100%;
-    object-fit:contain;
+.card:hover .card-title{
+    color:#ccc;
 }
 
 footer{
@@ -180,8 +149,6 @@ footer{
 @media (max-width:600px){
     body{ padding:115px 16px 80px; }
     h1{ font-size:2rem; }
-    .gallery{ gap:10px; }
-    .gallery figure{ flex-basis:100%; }
 }
 </style>
 </head>
@@ -204,69 +171,24 @@ footer{
 </div>
 
 <!--
-    Each roll is a <section>. Newest roll goes at the top.
-    To add a roll: copy a whole <section>...</section> block, then change the
-    title, film info and photos. To add a photo: put the small version in
-    photos/thumbs/ and the large one in photos/, then copy an <img> line.
+    Each roll is a card linking to its own page (roll-01.html, roll-02.html...).
+    Newest roll goes first. To add a roll: copy a whole card block, then change
+    the link, cover photo, title and info.
 -->
 
-<section class="roll">
-    <h2 class="roll-title">Roll 01: November 2026</h2>
-    <div class="roll-info"><span>Downtown LA &amp; Pasadena</span> · <span>Kodak Gold 200</span></div>
-
-    <div class="gallery">
-        <figure>
-            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/thumbs/harley-by-the-park.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/harley-by-the-park.jpeg" alt="Man in a denim jacket standing beside a Harley-Davidson motorcycle by a park" loading="lazy">
-        </figure>
-        <figure>
-            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/thumbs/lexus-at-parking-garage.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/lexus-at-parking-garage.jpeg" alt="Black Lexus coupe parked in front of a patterned parking structure" loading="lazy">
-        </figure>
-        <figure class="tall">
-            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/thumbs/staples-building-blue-sky.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/staples-building-blue-sky.jpeg" alt="White Staples office building against a deep blue sky" loading="lazy">
-        </figure>
-        <figure>
-            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/thumbs/self-portrait-in-window.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/self-portrait-in-window.jpeg" alt="Self-portrait reflected in a window, camera raised, office building behind" loading="lazy">
-        </figure>
-        <figure>
-            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/thumbs/impala-at-pasadena-city-hall.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/impala-at-pasadena-city-hall.jpeg" alt="Black Chevrolet Impala Super Sport parked in front of Pasadena City Hall" loading="lazy">
-        </figure>
-        <figure>
-            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/thumbs/papel-picado-our-lady-of-talpa.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/papel-picado-our-lady-of-talpa.jpeg" alt="Papel picado banners strung over the Our Lady of Talpa Parish sign" loading="lazy">
-        </figure>
-        <figure>
-            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/thumbs/pigeons-by-park-lake.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/pigeons-by-park-lake.jpeg" alt="Pigeons on the grass beside a lake lined with palm trees" loading="lazy">
-        </figure>
-    </div>
-</section>
-
-<div class="lightbox" id="lightbox">
-    <img id="lightbox-img" src="" alt="">
+<div class="cards">
+    <a class="card" href="roll-01.html">
+        <img src="https://aesparza42.github.io/allglory2God.github.io/photos/thumbs/impala-at-pasadena-city-hall.jpeg" alt="Black Chevrolet Impala Super Sport parked in front of Pasadena City Hall">
+        <h2 class="card-title">Roll 01: November 2026</h2>
+        <div class="card-info"><span>Downtown LA &amp; Pasadena</span> &middot; <span>Kodak Gold 200</span></div>
+    </a>
 </div>
+
 
 <footer>
     © 2026 All Glory To God Photography
 </footer>
 
-<script>
-    var box = document.getElementById('lightbox');
-    var big = document.getElementById('lightbox-img');
-
-    document.querySelectorAll('.gallery img').forEach(function (img) {
-        img.addEventListener('click', function () {
-            big.src = img.dataset.full || img.src;
-            big.alt = img.alt;
-            box.classList.add('open');
-        });
-    });
-
-    box.addEventListener('click', function () {
-        box.classList.remove('open');
-    });
-
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') box.classList.remove('open');
-    });
-</script>
 
 </body>
 </html>
