@@ -52,6 +52,29 @@ h1{
     line-height:1.6;
 }
 
+nav{
+    position:absolute;
+    top:25px;
+    width:100%;
+    text-align:center;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    text-transform:uppercase;
+    letter-spacing:4px;
+    font-size:.9rem;
+    margin:0 18px;
+    padding-bottom:4px;
+    border-bottom:1px solid transparent;
+}
+
+nav a:hover,
+nav a.active{
+    border-bottom-color:white;
+}
+
 footer{
     position:absolute;
     bottom:25px;
@@ -64,6 +87,11 @@ footer{
 </head>
 
 <body>
+
+<nav>
+    <a href="./" class="active">Home</a>
+    <a href="about.html">About</a>
+</nav>
 
 <div class="content">
     <h1>ALL GLORY TO GOD</h1>
