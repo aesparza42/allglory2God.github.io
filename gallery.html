@@ -161,9 +161,12 @@ footer{
     Film Photography
 </div>
 
-<!-- To add a photo, copy an <img> line and change the file name and description -->
+<!-- To add a photo: put the small version in photos/thumbs/ and the large one in photos/, then copy an <img> line -->
 <div class="gallery">
-    <img src="https://aesparza42.github.io/allglory2God.github.io/HolyFace.jpeg" alt="Church interior at night" loading="lazy">
+    <img src="https://aesparza42.github.io/allglory2God.github.io/photos/thumbs/IMG4149-R01-008.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/IMG4149-R01-008.jpeg" alt="Man in a denim jacket standing beside a Harley-Davidson motorcycle by a park" loading="lazy">
+    <img src="https://aesparza42.github.io/allglory2God.github.io/photos/thumbs/IMG4149-R01-011.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/IMG4149-R01-011.jpeg" alt="Black Lexus coupe parked in front of a patterned parking structure" loading="lazy">
+    <img src="https://aesparza42.github.io/allglory2God.github.io/photos/thumbs/IMG4149-R01-015.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/IMG4149-R01-015.jpeg" alt="Self-portrait reflected in a window, camera raised, office building behind" loading="lazy">
+    <img src="https://aesparza42.github.io/allglory2God.github.io/photos/thumbs/IMG4149-R01-034.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/IMG4149-R01-034.jpeg" alt="Black 1960s Chevrolet Impala in front of Pasadena City Hall" loading="lazy">
 </div>
 
 <div class="lightbox" id="lightbox">
@@ -180,7 +183,7 @@ footer{
 
     document.querySelectorAll('.gallery img').forEach(function (img) {
         img.addEventListener('click', function () {
-            big.src = img.src;
+            big.src = img.dataset.full || img.src;
             big.alt = img.alt;
             box.classList.add('open');
         });
