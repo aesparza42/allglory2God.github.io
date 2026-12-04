@@ -103,41 +103,37 @@ h1{
     margin-bottom:22px;
 }
 
+/*
+    Photos in a row share the same height; widths follow each photo's shape,
+    so nothing is cropped and every row fills edge to edge.
+    --r is the photo's width divided by its height (wide = 1.5, vertical = .675).
+*/
 .gallery{
     max-width:1200px;
     margin:0 auto;
-    display:grid;
-    grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));
-    gap:16px;
-}
-
-.gallery{
-    grid-auto-flow:dense;
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
 }
 
 .gallery figure{
-    display:flex;
-    flex-direction:column;
+    --r:1.5;
+    flex-grow:calc(var(--r) * 100);
+    /* target row height scales with the screen so rows stay balanced */
+    flex-basis:calc(var(--r) * min(1200px, 100vw - 60px) / 4.1);
+}
+
+.gallery figure.tall{
+    --r:.675;
 }
 
 .gallery img{
     width:100%;
-    aspect-ratio:3 / 2;
+    aspect-ratio:var(--r);
     object-fit:cover;
     display:block;
     cursor:zoom-in;
     transition:opacity .2s;
-}
-
-/* vertical photos take up two rows so they aren't cropped */
-.gallery figure.tall{
-    grid-row:span 2;
-}
-
-.gallery figure.tall img{
-    aspect-ratio:auto;
-    flex:1;
-    min-height:0;
 }
 
 .gallery img:hover{
@@ -181,6 +177,7 @@ footer{
     body{ padding:115px 16px 80px; }
     h1{ font-size:2rem; }
     .gallery{ gap:10px; }
+    .gallery figure{ flex-basis:100%; }
 }
 </style>
 </head>
@@ -220,6 +217,9 @@ footer{
         <figure>
             <img src="https://aesparza42.github.io/allglory2God.github.io/photos/thumbs/lexus-at-parking-garage.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/lexus-at-parking-garage.jpeg" alt="Black Lexus coupe parked in front of a patterned parking structure" loading="lazy">
         </figure>
+        <figure class="tall">
+            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/thumbs/staples-building-blue-sky.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/staples-building-blue-sky.jpeg" alt="White Staples office building against a deep blue sky" loading="lazy">
+        </figure>
         <figure>
             <img src="https://aesparza42.github.io/allglory2God.github.io/photos/thumbs/self-portrait-in-window.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/self-portrait-in-window.jpeg" alt="Self-portrait reflected in a window, camera raised, office building behind" loading="lazy">
         </figure>
@@ -231,9 +231,6 @@ footer{
         </figure>
         <figure>
             <img src="https://aesparza42.github.io/allglory2God.github.io/photos/thumbs/pigeons-by-park-lake.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/pigeons-by-park-lake.jpeg" alt="Pigeons on the grass beside a lake lined with palm trees" loading="lazy">
-        </figure>
-        <figure class="tall">
-            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/thumbs/staples-building-blue-sky.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/staples-building-blue-sky.jpeg" alt="White Staples office building against a deep blue sky" loading="lazy">
         </figure>
     </div>
 </section>
