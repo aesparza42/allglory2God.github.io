@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Gallery | All Glory To God</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    font-family: Georgia, serif;
+    background-color:#1a1a1a;
+    color:white;
+
+    padding:110px 30px 90px;
+    position:relative;
+}
+
+nav{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:25px 30px;
+    text-shadow:0 1px 6px rgba(0,0,0,.6);
+}
+
+nav .brand{
+    color:white;
+    text-decoration:none;
+    text-transform:uppercase;
+    letter-spacing:3px;
+    font-size:1rem;
+    font-weight:bold;
+}
+
+nav .links a{
+    color:white;
+    text-decoration:none;
+    text-transform:uppercase;
+    letter-spacing:4px;
+    font-size:.9rem;
+    margin-left:28px;
+    padding-bottom:4px;
+    border-bottom:1px solid transparent;
+}
+
+nav .links a:hover,
+nav .links a.active{
+    border-bottom-color:white;
+}
+
+@media (max-width:600px){
+    nav{ padding:18px 16px; flex-direction:column; gap:12px; }
+    nav .brand{ font-size:.85rem; letter-spacing:3px; }
+    nav .links a{ margin:0 10px; letter-spacing:3px; font-size:.8rem; }
+}
+
+h1{
+    font-size:2.5rem;
+    letter-spacing:3px;
+    text-align:center;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-transform:uppercase;
+    letter-spacing:6px;
+    font-size:.9rem;
+    color:#ddd;
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.gallery{
+    max-width:1200px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));
+    gap:16px;
+}
+
+.gallery img{
+    width:100%;
+    aspect-ratio:3 / 2;
+    object-fit:cover;
+    display:block;
+    cursor:zoom-in;
+    transition:opacity .2s;
+}
+
+.gallery img:hover{
+    opacity:.85;
+}
+
+/* full-screen view when a photo is clicked */
+.lightbox{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.92);
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+    cursor:zoom-out;
+    z-index:10;
+}
+
+.lightbox.open{
+    display:flex;
+}
+
+.lightbox img{
+    max-width:100%;
+    max-height:100%;
+    object-fit:contain;
+}
+
+footer{
+    position:absolute;
+    bottom:25px;
+    left:0;
+    width:100%;
+    text-align:center;
+    color:#ccc;
+    font-size:.9rem;
+}
+
+@media (max-width:600px){
+    body{ padding:115px 16px 80px; }
+    h1{ font-size:2rem; }
+    .gallery{ gap:10px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="./" class="brand">All Glory To God</a>
+    <div class="links">
+        <a href="./">Home</a>
+        <a href="about.html">About</a>
+        <a href="gallery.html" class="active">Gallery</a>
+    </div>
+</nav>
+
+<h1>GALLERY</h1>
+
+<div class="subtitle">
+    Film Photography
+</div>
+
+<!-- To add a photo, copy an <img> line and change the file name and description -->
+<div class="gallery">
+    <img src="https://aesparza42.github.io/allglory2God.github.io/HolyFace.jpeg" alt="Church interior at night" loading="lazy">
+</div>
+
+<div class="lightbox" id="lightbox">
+    <img id="lightbox-img" src="" alt="">
+</div>
+
+<footer>
+    © 2026 All Glory To God Photography
+</footer>
+
+<script>
+    var box = document.getElementById('lightbox');
+    var big = document.getElementById('lightbox-img');
+
+    document.querySelectorAll('.gallery img').forEach(function (img) {
+        img.addEventListener('click', function () {
+            big.src = img.src;
+            big.alt = img.alt;
+            box.classList.add('open');
+        });
+    });
+
+    box.addEventListener('click', function () {
+        box.classList.remove('open');
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') box.classList.remove('open');
+    });
+</script>
+
+</body>
+</html>
