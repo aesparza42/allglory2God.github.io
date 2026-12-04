@@ -96,6 +96,35 @@ h1{
     margin-bottom:18px;
 }
 
+.verse{
+    margin-top:50px;
+}
+
+/* short line between your message and the verse */
+.verse::before{
+    content:"";
+    display:block;
+    width:60px;
+    height:1px;
+    background:#666;
+    margin:0 auto 40px;
+}
+
+.verse p{
+    font-style:italic;
+    font-size:1rem;
+    color:#ccc;
+}
+
+.verse cite{
+    display:block;
+    font-style:normal;
+    text-transform:uppercase;
+    letter-spacing:4px;
+    font-size:.8rem;
+    color:#999;
+}
+
 .about p:last-child{
     margin-bottom:0;
 }
@@ -137,6 +166,15 @@ footer{
         For only through Him am I able to walk around and capture these
         beautiful moments.
     </p>
+
+    <blockquote class="verse">
+        <p>
+            &ldquo;For God so loved the world, that he gave his only begotten Son,
+            that whosoever believeth in him should not perish, but have
+            everlasting life.&rdquo;
+        </p>
+        <cite>John 3:16</cite>
+    </blockquote>
 </div>
 
 <footer>
