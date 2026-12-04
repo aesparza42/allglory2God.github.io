@@ -27,26 +27,45 @@ body{
 
 nav{
     position:absolute;
-    top:25px;
+    top:0;
     left:0;
     width:100%;
-    text-align:center;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:25px 30px;
+    text-shadow:0 1px 6px rgba(0,0,0,.6);
 }
 
-nav a{
+nav .brand{
+    color:white;
+    text-decoration:none;
+    text-transform:uppercase;
+    letter-spacing:3px;
+    font-size:1rem;
+    font-weight:bold;
+}
+
+nav .links a{
     color:white;
     text-decoration:none;
     text-transform:uppercase;
     letter-spacing:4px;
     font-size:.9rem;
-    margin:0 18px;
+    margin-left:28px;
     padding-bottom:4px;
     border-bottom:1px solid transparent;
 }
 
-nav a:hover,
-nav a.active{
+nav .links a:hover,
+nav .links a.active{
     border-bottom-color:white;
+}
+
+@media (max-width:600px){
+    nav{ padding:20px 18px; }
+    nav .brand{ font-size:.8rem; letter-spacing:2px; }
+    nav .links a{ margin-left:16px; letter-spacing:2px; font-size:.8rem; }
 }
 
 .about{
@@ -93,7 +112,6 @@ footer{
 @media (max-width:600px){
     .about{ padding:28px 22px; }
     h1{ font-size:2rem; }
-    nav a{ margin:0 12px; }
 }
 </style>
 </head>
@@ -101,8 +119,11 @@ footer{
 <body>
 
 <nav>
-    <a href="./">Home</a>
-    <a href="about.html" class="active">About</a>
+    <a href="./" class="brand">All Glory To God</a>
+    <div class="links">
+        <a href="./">Home</a>
+        <a href="about.html" class="active">About</a>
+    </div>
 </nav>
 
 <div class="about">
