@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mexico City 2024 | All Glory To God</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    font-family: Georgia, serif;
+    background-color:#1a1a1a;
+    color:white;
+
+    padding:110px 30px 90px;
+    position:relative;
+}
+
+nav{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:25px 30px;
+    text-shadow:0 1px 6px rgba(0,0,0,.6);
+}
+
+nav .brand{
+    color:white;
+    text-decoration:none;
+    text-transform:uppercase;
+    letter-spacing:3px;
+    font-size:1rem;
+    font-weight:bold;
+}
+
+nav .links a{
+    color:white;
+    text-decoration:none;
+    text-transform:uppercase;
+    letter-spacing:4px;
+    font-size:.9rem;
+    margin-left:28px;
+    padding-bottom:4px;
+    border-bottom:1px solid transparent;
+}
+
+nav .links a:hover,
+nav .links a.active{
+    border-bottom-color:white;
+}
+
+@media (max-width:600px){
+    nav{ padding:18px 16px; flex-direction:column; gap:12px; }
+    nav .brand{ font-size:.85rem; letter-spacing:3px; }
+    nav .links a{ margin:0 10px; letter-spacing:3px; font-size:.8rem; }
+}
+
+.back{
+    display:block;
+    max-width:1200px;
+    margin:0 auto 30px;
+    color:#aaa;
+    text-decoration:none;
+    text-transform:uppercase;
+    letter-spacing:3px;
+    font-size:.8rem;
+}
+
+.back:hover{
+    color:white;
+}
+
+.subtitle span{
+    white-space:nowrap;
+}
+
+h1{
+    font-size:2.5rem;
+    letter-spacing:3px;
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.subtitle{
+    text-transform:uppercase;
+    letter-spacing:6px;
+    font-size:.9rem;
+    color:#ddd;
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.roll{
+    max-width:1200px;
+    margin:0 auto 70px;
+}
+
+.roll-title{
+    font-size:1.2rem;
+    font-weight:normal;
+    text-transform:uppercase;
+    letter-spacing:5px;
+    margin-bottom:8px;
+}
+
+.roll-info{
+    text-transform:uppercase;
+    letter-spacing:4px;
+    font-size:.8rem;
+    color:#aaa;
+    margin-bottom:22px;
+}
+
+/*
+    Photos in a row share the same height; widths follow each photo's shape,
+    so nothing is cropped and every row fills edge to edge.
+    --r is the photo's width divided by its height (wide = 1.5, vertical = .675).
+*/
+.roll-info span{
+    white-space:nowrap;
+}
+
+.gallery{
+    max-width:1200px;
+    margin:0 auto;
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+}
+
+.gallery figure{
+    --r:1.5;
+    flex-grow:calc(var(--r) * 100);
+    /* target row height scales with the screen so rows stay balanced */
+    flex-basis:calc(var(--r) * min(1200px, 100vw - 60px) / 4.1);
+}
+
+.gallery figure.tall{
+    --r:.675;
+}
+
+.gallery img{
+    width:100%;
+    aspect-ratio:var(--r);
+    object-fit:cover;
+    display:block;
+    cursor:zoom-in;
+    transition:opacity .2s;
+}
+
+.gallery img:hover{
+    opacity:.85;
+}
+
+/* full-screen view when a photo is clicked */
+.lightbox{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.92);
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+    cursor:zoom-out;
+    z-index:10;
+}
+
+.lightbox.open{
+    display:flex;
+}
+
+.lightbox img{
+    max-width:100%;
+    max-height:100%;
+    object-fit:contain;
+}
+
+footer{
+    position:absolute;
+    bottom:25px;
+    left:0;
+    width:100%;
+    text-align:center;
+    color:#ccc;
+    font-size:.9rem;
+}
+
+@media (max-width:600px){
+    body{ padding:115px 16px 80px; }
+    h1{ font-size:2rem; }
+    .gallery{ gap:10px; }
+    .gallery figure{ flex-basis:100%; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="./" class="brand">All Glory To God</a>
+    <div class="links">
+        <a href="./">Home</a>
+        <a href="about.html">About</a>
+        <a href="gallery.html" class="active">Gallery</a>
+    </div>
+</nav>
+
+<a href="gallery.html" class="back">&larr; All galleries</a>
+
+<h1>MEXICO CITY 2024</h1>
+
+
+<!--
+    To add a photo: put the small version in photos/thumbs/ and the large one
+    in photos/, then copy a <figure>...</figure> block and change the file name
+    and description. Vertical photos get class="tall".
+-->
+
+<section class="roll">
+    <div class="gallery">
+        <figure style="--r:1.508">
+            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/thumbs/casa-azul-frida-kahlo-museum.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/casa-azul-frida-kahlo-museum.jpeg" alt="The blue walls of Casa Azul, the Frida Kahlo Museum, with visitors on the sidewalk" loading="lazy">
+        </figure>
+        <figure class="tall" style="--r:0.663">
+            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/thumbs/casa-azul-garden.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/casa-azul-garden.jpeg" alt="Cacti and a stone figure in the garden of Casa Azul" loading="lazy">
+        </figure>
+        <figure class="tall" style="--r:0.663">
+            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/thumbs/red-doorway-portrait.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/red-doorway-portrait.jpeg" alt="Man standing in a red-framed doorway of a white building" loading="lazy">
+        </figure>
+        <figure class="tall" style="--r:0.663">
+            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/thumbs/voladores-in-the-sky.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/voladores-in-the-sky.jpeg" alt="Voladores spinning down on ropes from a tall pole against a cloudy sky" loading="lazy">
+        </figure>
+        <figure style="--r:1.508">
+            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/thumbs/frida-kahlo-studio-still-life.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/frida-kahlo-studio-still-life.jpeg" alt="Still life painting and photographs on an easel in Frida Kahlo's studio" loading="lazy">
+        </figure>
+        <figure class="tall" style="--r:0.663">
+            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/thumbs/lucha-libre-arena.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/lucha-libre-arena.jpeg" alt="Lucha libre ring lit up in a dark arena, seen from the upper seats" loading="lazy">
+        </figure>
+        <figure class="tall" style="--r:0.669">
+            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/thumbs/pool-player-under-lamp.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/pool-player-under-lamp.jpeg" alt="Woman lining up a pool shot under a hanging lamp" loading="lazy">
+        </figure>
+        <figure class="tall" style="--r:0.67">
+            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/thumbs/pool-hall-corner-pocket.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/pool-hall-corner-pocket.jpeg" alt="Red pool table under a lamp in a dim pool hall" loading="lazy">
+        </figure>
+        <figure class="tall" style="--r:0.67">
+            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/thumbs/pilgrims-procession.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/pilgrims-procession.jpeg" alt="Crowd of pilgrims walking down a tree-lined street" loading="lazy">
+        </figure>
+        <figure class="tall" style="--r:0.67">
+            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/thumbs/virgin-of-guadalupe-gold-wall.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/virgin-of-guadalupe-gold-wall.jpeg" alt="Image of the Virgin of Guadalupe set in a gold wall" loading="lazy">
+        </figure>
+        <figure style="--r:1.493">
+            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/thumbs/basilica-of-guadalupe.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/basilica-of-guadalupe.jpeg" alt="Crowds in front of the Basilica of Guadalupe under a grey sky" loading="lazy">
+        </figure>
+        <figure class="tall" style="--r:0.67">
+            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/thumbs/guadalupe-shrine-crowd.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/guadalupe-shrine-crowd.jpeg" alt="People gathered with flowers at a shrine to the Virgin of Guadalupe" loading="lazy">
+        </figure>
+    </div>
+</section>
+
+<div class="lightbox" id="lightbox">
+    <img id="lightbox-img" src="" alt="">
+</div>
+
+<footer>
+    © 2026 All Glory To God Photography
+</footer>
+
+<script>
+    var box = document.getElementById('lightbox');
+    var big = document.getElementById('lightbox-img');
+
+    document.querySelectorAll('.gallery img').forEach(function (img) {
+        img.addEventListener('click', function () {
+            big.src = img.dataset.full || img.src;
+            big.alt = img.alt;
+            box.classList.add('open');
+        });
+    });
+
+    box.addEventListener('click', function () {
+        box.classList.remove('open');
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') box.classList.remove('open');
+    });
+</script>
+
+</body>
+</html>
