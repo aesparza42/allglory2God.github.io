@@ -86,8 +86,8 @@ nav .links a.active{
 }
 
 h1{
-    font-size:2.5rem;
-    letter-spacing:3px;
+    font-size:1.8rem;
+    letter-spacing:4px;
     text-align:center;
     margin-bottom:10px;
 }
@@ -136,7 +136,28 @@ h1{
     margin:0 auto;
     display:flex;
     flex-wrap:wrap;
-    gap:14px;
+    gap:20px;
+}
+
+/* each group of photos (Architecture, Interior Spaces, People & Culture) */
+.group{
+    max-width:1200px;
+    margin:0 auto 90px;
+}
+
+.group:first-of-type{
+    margin-top:60px;
+}
+
+.group-title{
+    font-size:.85rem;
+    font-weight:normal;
+    text-transform:uppercase;
+    letter-spacing:5px;
+    color:#bbb;
+    margin-bottom:24px;
+    padding-bottom:12px;
+    border-bottom:1px solid #333;
 }
 
 .gallery figure{
@@ -198,8 +219,10 @@ footer{
 
 @media (max-width:600px){
     body{ padding:115px 16px 80px; }
-    h1{ font-size:2rem; }
-    .gallery{ gap:10px; }
+    h1{ font-size:1.5rem; }
+    .gallery{ gap:12px; }
+    .group{ margin-bottom:60px; }
+    .group:first-of-type{ margin-top:40px; }
     .gallery figure{ flex-basis:100%; }
 }
 </style>
@@ -226,12 +249,13 @@ footer{
 
 
 <!--
-    To add a photo: put the small version in photos/mexico-city-2024/thumbs/ and the large
+    Photos are grouped into sections. To add a photo: put the small version in photos/mexico-city-2024/thumbs/ and the large
     one in photos/mexico-city-2024/, then copy a <figure>...</figure> block and change the file name
     and description. Vertical photos get class="tall".
 -->
 
-<section class="roll">
+<section class="group">
+    <h2 class="group-title">Architecture</h2>
     <div class="gallery">
         <figure style="--r:1.508">
             <img src="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/thumbs/casa-azul-frida-kahlo-museum.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/casa-azul-frida-kahlo-museum.jpeg" alt="The blue walls of Casa Azul, the Frida Kahlo Museum, with visitors on the sidewalk" loading="lazy">
@@ -239,17 +263,20 @@ footer{
         <figure class="tall" style="--r:0.663">
             <img src="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/thumbs/casa-azul-garden.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/casa-azul-garden.jpeg" alt="Cacti and a stone figure in the garden of Casa Azul" loading="lazy">
         </figure>
-        <figure class="tall" style="--r:0.663">
-            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/thumbs/red-doorway-portrait.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/red-doorway-portrait.jpeg" alt="Man standing in a red-framed doorway of a white building" loading="lazy">
+        <figure style="--r:1.493">
+            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/thumbs/basilica-of-guadalupe.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/basilica-of-guadalupe.jpeg" alt="Crowds in front of the Basilica of Guadalupe under a grey sky" loading="lazy">
         </figure>
-        <figure class="tall" style="--r:0.663">
-            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/thumbs/voladores-in-the-sky.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/voladores-in-the-sky.jpeg" alt="Voladores spinning down on ropes from a tall pole against a cloudy sky" loading="lazy">
-        </figure>
+    </div>
+</section>
+
+<section class="group">
+    <h2 class="group-title">Interior Spaces</h2>
+    <div class="gallery">
         <figure style="--r:1.508">
             <img src="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/thumbs/frida-kahlo-studio-still-life.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/frida-kahlo-studio-still-life.jpeg" alt="Still life painting and photographs on an easel in Frida Kahlo's studio" loading="lazy">
         </figure>
-        <figure class="tall" style="--r:0.663">
-            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/thumbs/lucha-libre-arena.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/lucha-libre-arena.jpeg" alt="Lucha libre ring lit up in a dark arena, seen from the upper seats" loading="lazy">
+        <figure class="tall" style="--r:0.67">
+            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/thumbs/virgin-of-guadalupe-gold-wall.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/virgin-of-guadalupe-gold-wall.jpeg" alt="Image of the Virgin of Guadalupe set in a gold wall" loading="lazy">
         </figure>
         <figure class="tall" style="--r:0.669">
             <img src="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/thumbs/pool-player-under-lamp.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/pool-player-under-lamp.jpeg" alt="Woman lining up a pool shot under a hanging lamp" loading="lazy">
@@ -257,14 +284,23 @@ footer{
         <figure class="tall" style="--r:0.67">
             <img src="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/thumbs/pool-hall-corner-pocket.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/pool-hall-corner-pocket.jpeg" alt="Red pool table under a lamp in a dim pool hall" loading="lazy">
         </figure>
+    </div>
+</section>
+
+<section class="group">
+    <h2 class="group-title">People &amp; Culture</h2>
+    <div class="gallery">
+        <figure class="tall" style="--r:0.663">
+            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/thumbs/voladores-in-the-sky.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/voladores-in-the-sky.jpeg" alt="Voladores spinning down on ropes from a tall pole against a cloudy sky" loading="lazy">
+        </figure>
+        <figure class="tall" style="--r:0.663">
+            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/thumbs/red-doorway-portrait.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/red-doorway-portrait.jpeg" alt="Man standing in a red-framed doorway of a white building" loading="lazy">
+        </figure>
+        <figure class="tall" style="--r:0.663">
+            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/thumbs/lucha-libre-arena.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/lucha-libre-arena.jpeg" alt="Lucha libre ring lit up in a dark arena, seen from the upper seats" loading="lazy">
+        </figure>
         <figure class="tall" style="--r:0.67">
             <img src="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/thumbs/pilgrims-procession.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/pilgrims-procession.jpeg" alt="Crowd of pilgrims walking down a tree-lined street" loading="lazy">
-        </figure>
-        <figure class="tall" style="--r:0.67">
-            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/thumbs/virgin-of-guadalupe-gold-wall.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/virgin-of-guadalupe-gold-wall.jpeg" alt="Image of the Virgin of Guadalupe set in a gold wall" loading="lazy">
-        </figure>
-        <figure style="--r:1.493">
-            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/thumbs/basilica-of-guadalupe.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/basilica-of-guadalupe.jpeg" alt="Crowds in front of the Basilica of Guadalupe under a grey sky" loading="lazy">
         </figure>
         <figure class="tall" style="--r:0.67">
             <img src="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/thumbs/guadalupe-shrine-crowd.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/mexico-city-2024/guadalupe-shrine-crowd.jpeg" alt="People gathered with flowers at a shrine to the Virgin of Guadalupe" loading="lazy">
