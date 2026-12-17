@@ -212,6 +212,10 @@ footer{
     .gallery + .gallery{ margin-top:10px; }
     .gallery figure{ flex-basis:100%; }
 }
+/* rows of three wide photos */
+@media (min-width:601px){
+    .gallery.three figure{ flex-basis:calc(var(--r) * min(1200px, 100vw - 60px) / 5); }
+}
 </style>
 </head>
 
@@ -242,12 +246,24 @@ footer{
 -->
 
 <section class="roll">
-    <div class="gallery">
+    <div class="gallery three">
+        <figure style="--r:1.493">
+            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/exposition-park-la-placita-2026/thumbs/lucas-museum-curve-against-sky.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/exposition-park-la-placita-2026/lucas-museum-curve-against-sky.jpeg" alt="Curved white underside of the Lucas Museum against a blue sky with palm trees" loading="lazy">
+        </figure>
         <figure style="--r:1.493">
             <img src="https://aesparza42.github.io/allglory2God.github.io/photos/exposition-park-la-placita-2026/thumbs/palm-tree-behind-crucifix-rooftop.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/exposition-park-la-placita-2026/palm-tree-behind-crucifix-rooftop.jpeg" alt="White church rooftop with a crucifix and a tall palm tree against a blue sky" loading="lazy">
         </figure>
         <figure style="--r:1.493">
+            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/exposition-park-la-placita-2026/thumbs/metro-plaza-hotel-on-cesar-chavez.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/exposition-park-la-placita-2026/metro-plaza-hotel-on-cesar-chavez.jpeg" alt="Metro Plaza Hotel on a sunny street corner with a cyclist passing" loading="lazy">
+        </figure>
+    </div>
+
+    <div class="gallery">
+        <figure style="--r:1.493">
             <img src="https://aesparza42.github.io/allglory2God.github.io/photos/exposition-park-la-placita-2026/thumbs/house-behind-hedge-with-street-lamp.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/exposition-park-la-placita-2026/house-behind-hedge-with-street-lamp.jpeg" alt="Two-story house behind a tall hedge with palm trees and a street lamp" loading="lazy">
+        </figure>
+        <figure style="--r:1.493">
+            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/exposition-park-la-placita-2026/thumbs/house-with-pines-and-palm.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/exposition-park-la-placita-2026/house-with-pines-and-palm.jpeg" alt="Gray house with dormer windows under tall pine trees and a palm tree" loading="lazy">
         </figure>
     </div>
 </section>
