@@ -212,6 +212,10 @@ footer{
     .gallery + .gallery{ margin-top:10px; }
     .gallery figure{ flex-basis:100%; }
 }
+/* rows of three wide photos */
+@media (min-width:601px){
+    .gallery.three figure{ flex-basis:calc(var(--r) * min(1200px, 100vw - 60px) / 5); }
+}
 </style>
 </head>
 
@@ -244,16 +248,37 @@ footer{
 <section class="roll">
     <div class="gallery">
         <figure class="tall" style="--r:0.67">
+            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/savannah-georgia-2026/thumbs/man-waiting-for-metro-train.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/savannah-georgia-2026/man-waiting-for-metro-train.jpeg" alt="Man in a leather jacket waiting on the platform as a Metro train arrives" loading="lazy">
+        </figure>
+        <figure class="tall" style="--r:0.67">
             <img src="https://aesparza42.github.io/allglory2God.github.io/photos/savannah-georgia-2026/thumbs/metro-train-arriving-at-platform.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/savannah-georgia-2026/metro-train-arriving-at-platform.jpeg" alt="Red and yellow Metro train pulling into an underground station platform" loading="lazy">
         </figure>
         <figure class="tall" style="--r:0.67">
             <img src="https://aesparza42.github.io/allglory2God.github.io/photos/savannah-georgia-2026/thumbs/metro-station-escalator-to-concourse.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/savannah-georgia-2026/metro-station-escalator-to-concourse.jpeg" alt="Escalator and stairs leading up to the concourse in a modern underground Metro station" loading="lazy">
         </figure>
+    </div>
+
+    <div class="gallery">
         <figure class="tall" style="--r:0.67">
             <img src="https://aesparza42.github.io/allglory2God.github.io/photos/savannah-georgia-2026/thumbs/cathedral-spires-at-night.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/savannah-georgia-2026/cathedral-spires-at-night.jpeg" alt="White Gothic cathedral spires and rose window lit up against the night sky" loading="lazy">
         </figure>
+        <figure class="tall" style="--r:0.67">
+            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/savannah-georgia-2026/thumbs/cathedral-twin-spires-at-night.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/savannah-georgia-2026/cathedral-twin-spires-at-night.jpeg" alt="Twin white Gothic spires of the cathedral lit up against the night sky" loading="lazy">
+        </figure>
+        <figure class="tall" style="--r:0.67">
+            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/savannah-georgia-2026/thumbs/cathedral-nave-and-painted-ceiling.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/savannah-georgia-2026/cathedral-nave-and-painted-ceiling.jpeg" alt="Cathedral nave with ribbed vaulted ceiling, murals and stained glass above the pews" loading="lazy">
+        </figure>
+    </div>
+
+    <div class="gallery three">
+        <figure style="--r:1.493">
+            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/savannah-georgia-2026/thumbs/cathedral-altar-with-pieta.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/savannah-georgia-2026/cathedral-altar-with-pieta.jpeg" alt="Gothic cathedral sanctuary with a white Pieta statue, flowers and a carved white altar" loading="lazy">
+        </figure>
         <figure style="--r:1.493">
             <img src="https://aesparza42.github.io/allglory2God.github.io/photos/savannah-georgia-2026/thumbs/cathedral-interior-stations-of-the-cross.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/savannah-georgia-2026/cathedral-interior-stations-of-the-cross.jpeg" alt="Cathedral interior with marble columns, stained glass windows and carved Stations of the Cross above the pews" loading="lazy">
+        </figure>
+        <figure style="--r:1.493">
+            <img src="https://aesparza42.github.io/allglory2God.github.io/photos/savannah-georgia-2026/thumbs/cathedral-side-wall-and-pews.jpeg" data-full="https://aesparza42.github.io/allglory2God.github.io/photos/savannah-georgia-2026/cathedral-side-wall-and-pews.jpeg" alt="Golden side wall of the cathedral with Stations of the Cross between marble columns" loading="lazy">
         </figure>
     </div>
 </section>
