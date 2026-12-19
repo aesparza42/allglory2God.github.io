@@ -176,6 +176,16 @@ h1{
     z-index:10;
 }
 
+.lightbox .lightbox-back{
+    position:absolute;
+    top:22px;
+    left:30px;
+    color:#ccc;
+    text-transform:uppercase;
+    letter-spacing:3px;
+    font-size:.8rem;
+}
+
 .lightbox.open{
     display:flex;
 }
@@ -261,6 +271,7 @@ footer{
 </section>
 
 <div class="lightbox" id="lightbox">
+    <span class="lightbox-back">&larr; Back</span>
     <img id="lightbox-img" src="" alt="">
 </div>
 
@@ -269,24 +280,52 @@ footer{
 </footer>
 
 <script>
+    // Each photo gets its own link (page.html#photo-name), so the
+    // browser or phone back button closes the photo and returns to the gallery.
     var box = document.getElementById('lightbox');
     var big = document.getElementById('lightbox-img');
+    var photos = Array.prototype.slice.call(document.querySelectorAll('.gallery img'));
 
-    document.querySelectorAll('.gallery img').forEach(function (img) {
-        img.addEventListener('click', function () {
+    function photoName(img) {
+        return (img.dataset.full || img.src).split('/').pop().replace(/\.[^.]+$/, '');
+    }
+
+    function showFromLink() {
+        var name = decodeURIComponent(location.hash.slice(1));
+        var img = photos.filter(function (p) { return photoName(p) === name; })[0];
+        if (img) {
             big.src = img.dataset.full || img.src;
             big.alt = img.alt;
             box.classList.add('open');
+        } else {
+            box.classList.remove('open');
+        }
+    }
+
+    function closePhoto() {
+        if (!box.classList.contains('open')) return;
+        if (history.state && history.state.photo) {
+            history.back();
+        } else {
+            history.replaceState(null, '', location.pathname + location.search);
+            showFromLink();
+        }
+    }
+
+    photos.forEach(function (img) {
+        img.addEventListener('click', function () {
+            history.pushState({ photo: true }, '', '#' + photoName(img));
+            showFromLink();
         });
     });
 
-    box.addEventListener('click', function () {
-        box.classList.remove('open');
-    });
-
+    box.addEventListener('click', closePhoto);
     document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') box.classList.remove('open');
+        if (e.key === 'Escape') closePhoto();
     });
+    window.addEventListener('popstate', showFromLink);
+    window.addEventListener('hashchange', showFromLink);
+    showFromLink();
 </script>
 
 </body>
